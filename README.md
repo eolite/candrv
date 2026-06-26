@@ -19,7 +19,7 @@ A lightweight desktop CAN bus analyzer for raw CAN message send/receive operatio
 
 ## Screenshots
 
-<!-- Add screenshots here -->
+![CAN Bus Analyzer](utilities/image.png)
 
 ## Prerequisites
 

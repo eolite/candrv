@@ -17,8 +17,13 @@ interface CandrvFrame {
   direction: 'rx' | 'tx';
 }
 
+interface WinCtrl {
+  minimize(): void;
+  close(): void;
+}
+
 declare global {
-  interface Window { candrv: CandrvApi; }
+  interface Window { candrv: CandrvApi; winCtrl: WinCtrl; }
 }
 
 const api = window.candrv;
@@ -378,6 +383,10 @@ function flushLoop(ts: number): void {
   updateStats();
 }
 requestAnimationFrame(flushLoop);
+
+// ── window controls ──
+$('winClose').addEventListener('click', () => window.winCtrl.close());
+$('winMin').addEventListener('click', () => window.winCtrl.minimize());
 
 // ── bootstrap ──
 void loadChannels();

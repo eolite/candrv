@@ -40,3 +40,8 @@ const api: CandrvApi = {
 };
 
 contextBridge.exposeInMainWorld('candrv', api);
+
+contextBridge.exposeInMainWorld('winCtrl', {
+  minimize: () => ipcRenderer.invoke('win:minimize'),
+  close: () => ipcRenderer.invoke('win:close'),
+});

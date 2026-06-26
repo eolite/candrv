@@ -2,6 +2,8 @@ import * as path from 'path';
 import { app, BrowserWindow, ipcMain, Menu } from 'electron';
 import { CanTransport, CanMessage } from './can-transport';
 
+app.disableHardwareAcceleration();
+
 // ── CAN driver state ──
 
 let transport: CanTransport | null = null;
@@ -83,12 +85,20 @@ ipcMain.handle('candrv:send', async (_e, id: number, data: number[], isExtended:
   return result;
 });
 
+ipcMain.handle('win:minimize', () => win?.minimize());
+ipcMain.handle('win:close', () => win?.close());
+
 // ── window ──
 
 function createWindow(): void {
   win = new BrowserWindow({
-    width: 1100,
-    height: 780,
+    width: 1120,
+    height: 800,
+    resizable: false,
+    maximizable: false,
+    frame: false,
+    transparent: true,
+    icon: path.join(__dirname, '..', 'renderer', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

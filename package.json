@@ -6,8 +6,9 @@
   "scripts": {
     "build:main": "tsc -p tsconfig.main.json",
     "build:renderer": "tsc -p tsconfig.renderer.json",
+    "build:icon": "node scripts/generate-icon.mjs",
     "build:assets": "node scripts/copy-assets.mjs",
-    "build": "npm run build:main && npm run build:renderer && npm run build:assets",
+    "build": "npm run build:icon && npm run build:main && npm run build:renderer && npm run build:assets",
     "start": "npm run build && electron .",
     "dist": "npm run build && electron-builder --win nsis"
   },
@@ -27,11 +28,15 @@
     "files": [
       "dist/**"
     ],
+    "extraResources": [
+      { "from": "src/drivers/", "to": "drivers/" }
+    ],
     "directories": {
       "output": "release"
     },
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": true,

@@ -1,4 +1,6 @@
 import * as fs from 'fs';
+import * as path from 'path';
+import { app } from 'electron';
 import koffi from 'koffi';
 
 // ── types (self-contained, no shared imports) ──
@@ -99,7 +101,11 @@ export class CanTransport {
   }
 
   private findXlLibrary(): string | null {
+    const bundled = app?.isPackaged
+      ? path.join(process.resourcesPath, 'drivers', 'vxlapi64.dll')
+      : path.join(__dirname, '..', '..', 'src', 'drivers', 'vxlapi64.dll');
     const paths = [
+      bundled,
       'C:\\Windows\\System32\\vxlapi64.dll',
       'C:\\Program Files\\Vector CANoe 12.0\\Exec64\\vxlapi64.dll',
       'C:\\Program Files (x86)\\Vector License Client\\vxlapi64.dll',
