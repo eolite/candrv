@@ -69,14 +69,15 @@
   /* ── Layout ── */
   .wrap {
     max-width: 1480px; margin: 0 auto; padding: 20px 24px;
-    height: 100%; overflow-y: auto; overflow-x: hidden;
+    height: 100%; overflow: hidden;
+    display: flex; flex-direction: column;
   }
 
   /* ── Header (drag region) ── */
   header.doc {
     -webkit-app-region: drag;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0 18px;
+    padding: 10px 0 18px; flex-shrink: 0;
   }
   header.doc h1 {
     font-size: 24px; font-weight: 700; letter-spacing: -.03em;
@@ -125,14 +126,14 @@
 
   .top-row {
     display: grid; grid-template-columns: 280px 1fr 210px;
-    gap: 16px; margin-bottom: 16px;
+    gap: 16px; margin-bottom: 16px; flex-shrink: 0;
   }
 
   /* ── Banner ── */
   .banner {
     border-radius: 12px; padding: 11px 16px; margin-bottom: 16px;
     font-size: 13px; font-weight: 500; display: none;
-    animation: bannerIn .25s ease;
+    flex-shrink: 0; animation: bannerIn .25s ease;
   }
   @keyframes bannerIn {
     from { opacity: 0; transform: translateY(-6px); }
@@ -328,14 +329,26 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 .5px rgba(0,0,0,.04);
   }
 
+  /* ── Message Log card fills remaining height ── */
+  .card-log {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column;
+  }
+  .card-log > h3 { flex-shrink: 0; }
+  .card-log > .msg-toolbar { flex-shrink: 0; }
+
   /* ── Table ── */
-  .msg-table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .msg-table-wrap {
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+  }
   .msg-table {
     width: 100%; border-collapse: collapse; table-layout: fixed;
     font-family: var(--mono); font-size: 12px;
   }
+  .msg-table-wrap > .msg-table { flex-shrink: 0; }
   .msg-table thead {
-    background: rgba(0,0,0,.03); position: sticky; top: 0; z-index: 1;
+    background: rgba(0,0,0,.03);
   }
   .msg-table th {
     padding: 8px 12px; text-align: left; font-weight: 600;
@@ -353,7 +366,7 @@
   .msg-table .col-dir  { width: 48px; text-align: center; }
   .msg-table .col-id   { width: 90px; }
   .msg-table .col-dlc  { width: 48px; text-align: center; }
-  .msg-scroll { max-height: 480px; overflow-y: auto; overflow-x: hidden; }
+  .msg-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
   .dir-rx { color: var(--rx-color); font-weight: 700; }
   .dir-tx { color: var(--tx-color); font-weight: 700; }
   .msg-empty {
@@ -449,7 +462,7 @@
   </div>
 
   <!-- Table -->
-  <div class="card">
+  <div class="card card-log">
     <h3>Message Log</h3>
     <div class="msg-toolbar">
       <label>Filter ID</label>
